@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مساعد وايدا الذكي لمعالجة الطلبات - WIDA AI Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0d14;
+      --panel-bg: rgba(18, 24, 38, 0.85);
+      --panel-border: rgba(255, 255, 255, 0.08);
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-cairo: 'Cairo', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 10% 20%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(6, 182, 212, 0.12) 0px, transparent 50%);
+      color: var(--text-main);
+      font-family: var(--font-cairo);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    header {
+      max-width: 1300px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(139, 92, 246, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge-hdr {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-emerald);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-hdr::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    .main-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .card-title .icon {
+      font-size: 20px;
+    }
+
+    .request-btns {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-req {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-req:hover, .btn-req.active {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+
+    textarea {
+      width: 100%;
+      height: 220px;
+      background: rgba(10, 13, 20, 0.7);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      color: #f3f4f6;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 14px;
+      resize: vertical;
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-process {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      border: none;
+      color: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-process:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(6, 182, 212, 0.4);
+    }
+
+    .pipeline-status {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .step-chip {
+      flex: 1;
+      min-width: 90px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--panel-border);
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .step-chip.active {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: var(--accent-purple);
+      color: #fff;
+    }
+
+    .step-chip.done {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .output-box {
+      background: rgba(10, 13, 20, 0.85);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      white-space: pre-wrap;
+      max-height: 480px;
+      overflow-y: auto;
+      color: #e5e7eb;
+      direction: rtl;
+      line-height: 1.5;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-compliant { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .status-urgent { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .status-violation { background: rgba(244, 63, 94, 0.2); color: #f87171; }
+    .status-out-of-scope { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+    .status-incomplete { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .human-review-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--panel-border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-approve {
+      background: var(--accent-emerald);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-approve:hover {
+      background: #059669;
+    }
+
+    .btn-refer {
+      background: var(--accent-amber);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-refer:hover {
+      background: #d97706;
+    }
+
+    .btn-reject {
+      background: var(--accent-rose);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reject:hover {
+      background: #e11d48;
+    }
+
+    .catalog-summary {
+      margin-top: 24px;
+      max-width: 1300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .csv-btn {
+      float: left;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid var(--accent-blue);
+      color: #60a5fa;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">W</div>
+      <div class="brand-text">
+        <h1>المساعد الذكي لمعالجة الطلبات (WIDA AI)</h1>
+        <p>Horizon B2B Services – نظام أتمتة وتحليل الطلبات والتحقق من السياسات</p>
+      </div>
+    </div>
+    <div class="badge-hdr">
+      النظام يعمل بحالة تشغيلية ممتازة
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- Left Column: Request Input -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">📥</span>
+        <span>استقبال ومعالجة الطلبات</span>
+      </div>
+
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+        اختر طلبًا من الطلبات التدريبية الجاهزة (A - E) أو قم بكتابة نص طلب جديد:
+      </p>
+
+      <div class="request-btns" id="requestBtns">
+        <button class="btn-req active" onclick="loadRequest('A')">طلب A (تحليل بيانات)</button>
+        <button class="btn-req" onclick="loadRequest('B')">طلب B (أتمتة/ربط)</button>
+        <button class="btn-req" onclick="loadRequest('C')">طلب C (تسويق - خارج النطاق)</button>
+        <button class="btn-req" onclick="loadRequest('D')">طلب D (استشارات/عاجل)</button>
+        <button class="btn-req" onclick="loadRequest('E')">طلب E (مبهم/بيانات ناقصة)</button>
+        <button class="btn-req" onclick="prepareNewRequest()">➕ طلب جديد (Custom)</button>
+      </div>
+
+      <div style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+        <label for="reqIdInput" style="font-size: 13px; font-weight: 700;">معرّف الطلب (Request ID):</label>
+        <input type="text" id="reqIdInput" value="A" style="background: rgba(10, 13, 20, 0.7); border: 1px solid var(--panel-border); border-radius: 8px; color: #fff; padding: 6px 12px; font-family: inherit; font-size: 13px; width: 120px;">
+      </div>
+
+      <textarea id="requestText" placeholder="أدخل نص الطلب هنا..."></textarea>
+
+      <button class="btn-process" onclick="processCurrentRequest()">
+        <span>⚡ تشغيل المعالجة الآلية وتثبيت الطلب في القائمة</span>
+      </button>
+    </div>
+
+    <!-- Right Column: Output & Policy Analysis -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">🔍</span>
+        <span>نتائج التحليل والملخص الداخلي الموحد</span>
+      </div>
+
+      <div class="pipeline-status">
+        <div class="step-chip done" id="chip1">1. الاستخراج</div>
+        <div class="step-chip done" id="chip2">2. التصنيف</div>
+        <div class="step-chip done" id="chip3">3. السياسات</div>
+        <div class="step-chip done" id="chip4">4. الملخص</div>
+        <div class="step-chip done" id="chip5">5. المراجعة</div>
+      </div>
+
+      <div class="output-box" id="outputBox">
+في انتظار تشغيل الطلب... اختر طلبًا واضغط "تشغيل المعالجة الآلية".
+      </div>
+
+      <div class="human-review-box" style="flex-direction: column; align-items: flex-start; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+          <span style="font-size: 13px; font-weight: 700;">قرار المراجعة البشرية (Human-in-the-Loop Decision):</span>
+          <div id="reviewBadge" class="status-badge status-urgent">⏳ بانتظار المراجعة</div>
+        </div>
+        
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; width: 100%;">
+          <button class="btn-approve" onclick="updateReviewStatus('✅ معتمد من المراجع البشري')">✅ اعتماد وتمرير</button>
+          <button class="btn-refer" onclick="updateReviewStatus('📩 محال للمبيعات لاستكمال البيانات')">📩 إحالة للمبيعات/استيضاح</button>
+          <button class="btn-reject" onclick="updateReviewStatus('❌ مرفوض (خارج النطاق / غير مطابق)')">❌ رفض الطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Log Summary -->
+  <div class="card catalog-summary">
+    <div class="card-title" style="justify-content: space-between;">
+      <div>
+        <span class="icon">📊</span>
+        <span>سجل جميع الطلبات المعالجة (all_requests_log)</span>
+      </div>
+      <a href="/api/download_csv" class="csv-btn">📥 تحميل ملف CSV</a>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>رقم الطلب</th>
+            <th>الجهة</th>
+            <th>شخص التواصل</th>
+            <th>الخدمة الأساسية</th>
+            <th>السجل التجاري</th>
+            <th>تقييم السياسات</th>
+            <th>المراجعة البشرية</th>
+          </tr>
+        </thead>
+        <tbody id="logTableBody">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let sampleRequests = {};
+    let currentReqId = 'A';
+    let currentLogs = [];
+
+    async function fetchRequests() {
+      try {
+        const res = await fetch('/api/requests');
+        const data = await res.json();
+        sampleRequests = data.requests;
+        await refreshLogs();
+        loadRequest('A');
+      } catch (err) {
+        console.error('Error fetching requests:', err);
+      }
+    }
+
+    function getNextRequestLetter() {
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      let usedLetters = new Set();
+      
+      Object.keys(sampleRequests).forEach(k => {
+        if (k.length === 1 && k >= 'A' && k <= 'Z') usedLetters.add(k);
+      });
+      
+      if (currentLogs) {
+        currentLogs.forEach(r => {
+          if (r.request_id && r.request_id.length === 1 && r.request_id >= 'A' && r.request_id <= 'Z') {
+            usedLetters.add(r.request_id);
+          }
+        });
+      }
+
+      for (let i = 0; i < letters.length; i++) {
+        if (!usedLetters.has(letters[i])) {
+          return letters[i];
+        }
+      }
+      return `N${Date.now().toString().slice(-3)}`;
+    }
+
+    function getRequestTitle(id) {
+      const titles = {
+        'A': 'طلب A (تحليل بيانات)',
+        'B': 'طلب B (أتمتة/ربط)',
+        'C': 'طلب C (تسويق - خارج النطاق)',
+        'D': 'طلب D (استشارات/عاجل)',
+        'E': 'طلب E (مبهم/بيانات ناقصة)'
+      };
+      if (titles[id]) return titles[id];
+
+      let info = '';
+      if (currentLogs) {
+        const found = currentLogs.find(r => r.request_id === id);
+        if (found) {
+          if (found.primary_service && found.primary_service !== 'غير محدد') {
+            const parts = found.primary_service.split('-');
+            info = parts.length > 1 ? parts[1].trim() : found.primary_service;
+          } else {
+            info = found.policy_status;
+          }
+        }
+      }
+      return info ? `طلب ${id} (${info})` : `طلب ${id}`;
+    }
+
+    function renderButtons() {
+      const container = document.getElementById('requestBtns');
+      if (!container) return;
+
+      let ids = new Set(['A', 'B', 'C', 'D', 'E']);
+      Object.keys(sampleRequests).forEach(k => ids.add(k));
+      if (currentLogs) {
+        currentLogs.forEach(r => { if (r.request_id) ids.add(r.request_id); });
+      }
+
+      const sortedIds = Array.from(ids).sort();
+      container.innerHTML = '';
+
+      sortedIds.forEach(id => {
+        const btn = document.createElement('button');
+        btn.className = `btn-req ${id === currentReqId ? 'active' : ''}`;
+        btn.onclick = () => loadRequest(id);
+        btn.textContent = getRequestTitle(id);
+        container.appendChild(btn);
+      });
+
+      const customBtn = document.createElement('button');
+      customBtn.className = `btn-req ${currentReqId === 'CUSTOM' ? 'active' : ''}`;
+      customBtn.onclick = () => prepareNewRequest();
+      customBtn.textContent = '➕ طلب جديد (Custom)';
+      container.appendChild(customBtn);
+    }
+
+    async function loadRequest(id) {
+      currentReqId = id;
+      document.getElementById('reqIdInput').value = id;
+
+      try {
+        const res = await fetch('/api/requests');
+        const data = await res.json();
+        sampleRequests = data.requests;
+      } catch (e) {
+        console.error(e);
+      }
+
+      if (sampleRequests[id]) {
+        document.getElementById('requestText').value = sampleRequests[id];
+        await processCurrentRequest();
+      } else {
+        document.getElementById('requestText').value = `طلب عميل رقم (${id})\n=================\n\nالجهة: \nشخص التواصل: \nوسيلة التواصل: \nالاحتياج: \nالموعد المطلوب: \nالسجل التجاري: `;
+      }
+      renderButtons();
+    }
+
+    function prepareNewRequest() {
+      const nextLetter = getNextRequestLetter();
+      currentReqId = nextLetter;
+      document.getElementById('reqIdInput').value = currentReqId;
+      
+      document.getElementById('requestText').value = `طلب عميل رقم (${nextLetter})\n=================\n\nالجهة: \nشخص التواصل: \nوسيلة التواصل: \nالاحتياج: \nالموعد المطلوب: \nالسجل التجاري: `;
+      document.getElementById('outputBox').innerText = `في انتظار كتابة نص الطلب (${nextLetter}) والضغط على "تشغيل المعالجة الآلية"...`;
+      document.getElementById('reviewBadge').innerText = '⏳ بانتظار المعالجة';
+      document.getElementById('reviewBadge').className = 'status-badge status-urgent';
+
+      document.getElementById('requestText').focus();
+      renderButtons();
+    }
+
+    function updateReviewBadge(status) {
+      const badge = document.getElementById('reviewBadge');
+      badge.innerText = status;
+      if (status.includes('معتمد') || status.includes('تمت')) {
+        badge.className = 'status-badge status-compliant';
+      } else if (status.includes('محال') || status.includes('استيضاح')) {
+        badge.className = 'status-badge status-urgent';
+      } else if (status.includes('مرفوض')) {
+        badge.className = 'status-badge status-violation';
+      } else {
+        badge.className = 'status-badge status-urgent';
+      }
+    }
+
+    async function processCurrentRequest() {
+      currentReqId = document.getElementById('reqIdInput').value.trim() || 'CUSTOM';
+      const text = document.getElementById('requestText').value;
+      if (!text.trim()) {
+        alert('الرجاء إدخال نص الطلب أولاً!');
+        return;
+      }
+
+      document.getElementById('outputBox').innerText = '🔄 جاري المعالجة وفحص السياسات...';
+
+      try {
+        const res = await fetch('/api/process', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ request_id: currentReqId, text: text })
+        });
+        const result = await res.json();
+
+        document.getElementById('outputBox').innerText = result.output_text;
+        
+        sampleRequests[currentReqId] = text;
+        updateReviewBadge(result.human_review_status);
+        await refreshLogs();
+        renderButtons();
+      } catch (err) {
+        document.getElementById('outputBox').innerText = '❌ حدث خطأ أثناء الاتصال بالخادم!';
+        console.error(err);
+      }
+    }
+
+    async function updateReviewStatus(newStatus) {
+      try {
+        const res = await fetch('/api/update_review', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ request_id: currentReqId, status: newStatus })
+        });
+        const data = await res.json();
+        if (data.success) {
+          processCurrentRequest();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function refreshLogs() {
+      try {
+        const res = await fetch('/api/logs');
+        const logs = await res.json();
+        currentLogs = logs;
+        const tbody = document.getElementById('logTableBody');
+        tbody.innerHTML = '';
+
+        logs.forEach(row => {
+          if (row.request_id && !sampleRequests[row.request_id] && row.need_summary) {
+            // keep cache
+          }
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${row.request_id}</strong></td>
+            <td>${row.entity}</td>
+            <td>${row.contact_person}</td>
+            <td>${row.primary_service}</td>
+            <td>${row.commercial_register}</td>
+            <td><span class="status-badge ${getBadgeClass(row.policy_status)}">${row.policy_status}</span></td>
+            <td>${row.human_review_status}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function getBadgeClass(status) {
+      if (status.includes('متوافق')) return 'status-compliant';
+      if (status.includes('عاجل')) return 'status-urgent';
+      if (status.includes('خارج')) return 'status-out-of-scope';
+      if (status.includes('مخالف')) return 'status-violation';
+      return 'status-incomplete';
+    }
+
+    // Initial load
+    fetchRequests();
+  </script>
+</body>
+</html>
